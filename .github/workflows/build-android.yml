@@ -1,0 +1,48 @@
+name: Build Geode mods for Android
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build QYRONZA CLICK
+        id: build_click
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Android64
+          path: QYRONZA_CLICK
+          sdk: given
+
+      - name: Build QYRONZA BOOST
+        id: build_boost
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Android64
+          path: QYRONZA_BOOST
+          sdk: given
+
+      - name: Upload QYRONZA CLICK package
+        uses: actions/upload-artifact@v4
+        with:
+          name: QYRONZA_CLICK_android64
+          path: ${{ steps.build_click.outputs.build-output }}/*.geode
+          if-no-files-found: error
+
+      - name: Upload QYRONZA BOOST package
+        uses: actions/upload-artifact@v4
+        with:
+          name: QYRONZA_BOOST_android64
+          path: ${{ steps.build_boost.outputs.build-output }}/*.geode
+          if-no-files-found: error
