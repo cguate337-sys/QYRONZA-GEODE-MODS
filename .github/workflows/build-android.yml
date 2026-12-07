@@ -11,7 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  build-click:
+    name: Build QYRONZA CLICK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,6 +26,20 @@ jobs:
           path: QYRONZA_CLICK
           sdk: given
 
+      - name: Upload QYRONZA CLICK package
+        uses: actions/upload-artifact@v4
+        with:
+          name: QYRONZA_CLICK_android64
+          path: ${{ steps.build_click.outputs.build-output }}/*.geode
+          if-no-files-found: error
+
+  build-boost:
+    name: Build QYRONZA BOOST
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Build QYRONZA BOOST
         id: build_boost
         uses: geode-sdk/build-geode-mod@main
@@ -32,13 +47,6 @@ jobs:
           target: Android64
           path: QYRONZA_BOOST
           sdk: given
-
-      - name: Upload QYRONZA CLICK package
-        uses: actions/upload-artifact@v4
-        with:
-          name: QYRONZA_CLICK_android64
-          path: ${{ steps.build_click.outputs.build-output }}/*.geode
-          if-no-files-found: error
 
       - name: Upload QYRONZA BOOST package
         uses: actions/upload-artifact@v4
