@@ -5,7 +5,19 @@
     },
     "id": "qyronza.boost",
     "name": "QYRONZA BOOST",
-    "version": "v0.1.0",
+    "version": "v0.2.0",
     "developer": "QYRONZA",
-    "description": "Prototipo inicial de diagnóstico de carga para QYRONZA BOOST."
+    "description": "Ajuste visual ligero: permite desactivar el brillo de objetos. No garantiza más FPS.",
+    "settings": {
+        "visual-title": {
+            "type": "title",
+            "name": "Modo visual ligero"
+        },
+        "disable-object-shine": {
+            "type": "bool",
+            "name": "Desactivar brillo de objetos",
+            "description": "Omite el efecto de brillo de GameObject. No cambia otros efectos ni garantiza más FPS.",
+            "default": false
+        }
+    }
 }
