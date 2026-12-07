@@ -5,7 +5,19 @@
     },
     "id": "qyronza.click",
     "name": "QYRONZA CLICK",
-    "version": "v0.1.0",
+    "version": "v0.2.0",
     "developer": "QYRONZA",
-    "description": "Prototipo inicial de diagnóstico de carga para QYRONZA CLICK."
+    "description": "Contador de pulsaciones y asistencia opcional sin muerte. No automatiza el recorrido.",
+    "settings": {
+        "assist-title": {
+            "type": "title",
+            "name": "Asistencia de juego"
+        },
+        "no-death-assist": {
+            "type": "bool",
+            "name": "Activar ayuda sin muerte",
+            "description": "Evita que el nivel procese la muerte del jugador. No mueve al personaje ni completa automáticamente el recorrido.",
+            "default": false
+        }
+    }
 }
