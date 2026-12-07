@@ -5,9 +5,9 @@
     },
     "id": "qyronza.click",
     "name": "QYRONZA CLICK",
-    "version": "v0.2.0",
+    "version": "v0.3.0",
     "developer": "QYRONZA",
-    "description": "Contador de pulsaciones y asistencia opcional sin muerte. No automatiza el recorrido.",
+    "description": "Contador de pulsaciones y asistencia sin muerte para practicar. No automatiza el recorrido ni garantiza completar niveles.",
     "settings": {
         "assist-title": {
             "type": "title",
@@ -15,9 +15,9 @@
         },
         "no-death-assist": {
             "type": "bool",
-            "name": "Activar ayuda sin muerte",
-            "description": "Evita que el nivel procese la muerte del jugador. No mueve al personaje ni completa automáticamente el recorrido.",
-            "default": false
+            "name": "Activar asistencia sin muerte",
+            "description": "Evita que las colisiones terminen la partida. No corrige la ruta ni completa el nivel por sí sola.",
+            "default": true
         }
     }
 }
