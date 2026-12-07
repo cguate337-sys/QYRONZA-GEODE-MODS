@@ -1,0 +1,11 @@
+{
+    "geode": "v6.0.0",
+    "gd": {
+        "android": "2.2091"
+    },
+    "id": "qyronza.boost",
+    "name": "QYRONZA BOOST",
+    "version": "v0.1.0",
+    "developer": "QYRONZA",
+    "description": "Prototipo inicial de diagnóstico de carga para QYRONZA BOOST."
+}
