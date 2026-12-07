@@ -18,6 +18,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Generate QYRONZA CLICK icon
+        run: |
+          python -m pip install --quiet cairosvg
+          python -c "import cairosvg; cairosvg.svg2png(url='QYRONZA_CLICK/logo.svg', write_to='QYRONZA_CLICK/logo.png', output_width=512, output_height=512)"
+
       - name: Build QYRONZA CLICK
         id: build_click
         uses: geode-sdk/build-geode-mod@main
@@ -39,6 +44,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Generate QYRONZA BOOST icon
+        run: |
+          python -m pip install --quiet cairosvg
+          python -c "import cairosvg; cairosvg.svg2png(url='QYRONZA_BOOST/logo.svg', write_to='QYRONZA_BOOST/logo.png', output_width=512, output_height=512)"
 
       - name: Build QYRONZA BOOST
         id: build_boost
