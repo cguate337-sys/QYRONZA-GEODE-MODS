@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a6ff45"/><stop offset="1" stop-color="#00b98b"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="#081a17"/>
+<path d="M286 72 142 278h104l-20 162 145-222H265z" fill="url(#g)" stroke="#eaffdf" stroke-width="13" stroke-linejoin="round"/>
+<path d="M90 180h48M75 245h48M95 310h48" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+<text x="256" y="465" font-family="Arial,sans-serif" font-size="35" font-weight="700" text-anchor="middle" fill="#fff">BOOST</text>
+</svg>
