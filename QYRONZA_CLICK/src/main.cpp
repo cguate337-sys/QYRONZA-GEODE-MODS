@@ -7,7 +7,6 @@ using namespace geode::prelude;
 class QYRONZAFloatPanel;
 
 namespace {
-    bool g_assistEnabled = true;
     uint64_t g_clickCount = 0;
     QYRONZAFloatPanel* g_panel = nullptr;
     CCLabelBMFont* g_topCounter = nullptr;
@@ -57,7 +56,7 @@ public:
         m_count->setPosition({10.f, 48.f});
         this->addChild(m_count);
 
-        m_status = CCLabelBMFont::create("ASSIST: ON  [TAP]", "chatFont.fnt");
+        m_status = CCLabelBMFont::create("CLICK FIX: READY", "chatFont.fnt");
         m_status->setScale(0.72f);
         m_status->setAnchorPoint({0.f, 0.5f});
         m_status->setPosition({10.f, 23.f});
@@ -99,7 +98,6 @@ public:
     void ccTouchEnded(CCTouch* touch, CCEvent*) {
         auto local = this->convertToNodeSpace(touch->getLocation());
         if (!m_moved && CCRect(5.f, 8.f, 200.f, 25.f).containsPoint(local)) {
-            g_assistEnabled = !g_assistEnabled;
             refreshPanel();
         }
     }
@@ -109,7 +107,7 @@ public:
             m_count->setString(fmt::format("CLICKS: {}", g_clickCount).c_str());
         }
         if (m_status) {
-            m_status->setString(g_assistEnabled ? "ASSIST: ON  [TAP]" : "ASSIST: OFF [TAP]");
+            m_status->setString("CLICK FIX: READY");
         }
     }
 };
@@ -128,7 +126,6 @@ class $modify(QYRONZAPlayLayer, PlayLayer) {
         if (!PlayLayer::init(level, dontCreateObjects)) return false;
 
         g_clickCount = 0;
-        g_assistEnabled = Mod::get()->getSettingValue<bool>("no-death-assist");
 
         auto size = CCDirector::get()->getWinSize();
 
@@ -155,11 +152,6 @@ class $modify(QYRONZAPlayLayer, PlayLayer) {
 
         refreshPanel();
         return true;
-    }
-
-    void destroyPlayer(PlayerObject* player, GameObject* object) {
-        if (g_assistEnabled) return;
-        PlayLayer::destroyPlayer(player, object);
     }
 
     void onQuit() {
