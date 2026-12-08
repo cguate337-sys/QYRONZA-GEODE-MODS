@@ -5,19 +5,7 @@
     },
     "id": "qyronza.click",
     "name": "QYRONZA CLICK",
-    "version": "v0.4.0",
+    "version": "v0.5.0",
     "developer": "QYRONZA",
-    "description": "Contador fijo superior y panel dentro del juego para activar o desactivar la asistencia sin muerte.",
-    "settings": {
-        "assist-title": {
-            "type": "title",
-            "name": "Asistencia de juego"
-        },
-        "no-death-assist": {
-            "type": "bool",
-            "name": "Asistencia sin muerte",
-            "description": "Si está activada, evita que las colisiones terminen la partida. Pulsa el panel durante el nivel para cambiarla.",
-            "default": true
-        }
-    }
+    "description": "Contador de pulsaciones reales y panel flotante movible para supervisar la entrada de salto. Sin No Clip, invencibilidad ni cambios de fisica."
 }
