@@ -4,10 +4,11 @@
 
 using namespace geode::prelude;
 
+class QYRONZAFloatPanel;
+
 namespace {
     bool g_assistEnabled = true;
     uint64_t g_clickCount = 0;
-    class QYRONZAFloatPanel;
     QYRONZAFloatPanel* g_panel = nullptr;
     CCLabelBMFont* g_topCounter = nullptr;
 
