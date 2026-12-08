@@ -56,7 +56,7 @@ public:
         m_count->setPosition({10.f, 48.f});
         this->addChild(m_count);
 
-        m_status = CCLabelBMFont::create("CLICK FIX: READY", "chatFont.fnt");
+        m_status = CCLabelBMFont::create("INPUT: TRACKING", "chatFont.fnt");
         m_status->setScale(0.72f);
         m_status->setAnchorPoint({0.f, 0.5f});
         m_status->setPosition({10.f, 23.f});
@@ -97,9 +97,7 @@ public:
 
     void ccTouchEnded(CCTouch* touch, CCEvent*) {
         auto local = this->convertToNodeSpace(touch->getLocation());
-        if (!m_moved && CCRect(5.f, 8.f, 200.f, 25.f).containsPoint(local)) {
-            refreshPanel();
-        }
+        (void)local;
     }
 
     void refresh() {
@@ -107,7 +105,7 @@ public:
             m_count->setString(fmt::format("CLICKS: {}", g_clickCount).c_str());
         }
         if (m_status) {
-            m_status->setString("CLICK FIX: READY");
+            m_status->setString("INPUT: TRACKING");
         }
     }
 };
